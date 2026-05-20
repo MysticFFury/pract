@@ -3,7 +3,7 @@ services:
         build:
             context: .
             dockerfile: Dockerfile
-        container_name: clint-app-container
+        container_name: johnbert-app-container
         ports:
             - "8000:80"
         volumes:
@@ -19,7 +19,7 @@ services:
             db:
                 condition: service_healthy
         networks:
-            - clint-network
+            - johnbert-network
         healthcheck:
             test: ["CMD", "curl", "-f", "http://localhost/"]
             interval: 10s
@@ -29,7 +29,7 @@ services:
 
     # db:
     #     image: mysql:8.0
-    #     container_name: clint-db-container
+    #     container_name: johnbert-db-container
     #     environment:
     #         MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     #         MYSQL_DATABASE: ${MYSQL_DATABASE}
@@ -38,9 +38,9 @@ services:
     #     ports:
     #         - "3310:3306"
     #     volumes:
-    #         - clint-db:/var/lib/mysql
+    #         - johnbert-db:/var/lib/mysql
     #     networks:
-    #         - clint-network
+    #         - johnbert-network
     #     healthcheck:
     #         test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
     #         interval: 10s
@@ -49,8 +49,8 @@ services:
     #         start_period: 15s
 
 # volumes:
-#     clint-db:
+#     johnbert-db:
 
 networks:
-    clint-network:
+    johnbert-network:
         driver: bridge
